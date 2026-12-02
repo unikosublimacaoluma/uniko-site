@@ -1,0 +1,17 @@
+(()=>{"use strict";
+const id="G-6G97BGXG9B",key="uniko_analytics_consent_v1";
+let active=false, banner;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(v){try{localStorage.setItem(key,v)}catch(e){}}
+function start(){if(active)return;active=true;window["ga-disable-"+id]=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+gtag("js",new Date());gtag("config",id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});
+const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);
+}
+function stop(){window["ga-disable-"+id]=true;if(active&&window.gtag)gtag("consent","update",{analytics_storage:"denied"});document.cookie.split(";").forEach(c=>{const n=c.split("=")[0].trim();if(/^_ga(?:_|$)/.test(n)){for(const d of ["",location.hostname,"."+location.hostname])document.cookie=n+"=; Max-Age=0; path=/"+(d?"; domain="+d:"")}})}
+function choose(v){save(v);if(v==="yes"){if(active){window["ga-disable-"+id]=false;gtag("consent","update",{analytics_storage:"granted"})}else start()}else stop();if(banner)banner.remove();banner=null}
+function show(){if(banner)return;banner=document.createElement("section");banner.setAttribute("aria-label","Preferências de cookies");banner.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;max-width:600px;margin:auto;z-index:2147483646;background:#fff;color:#18161b;border:1px solid #6427a8;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003;font:15px/1.45 Arial,sans-serif;text-align:left";banner.innerHTML='<strong>Preferências de privacidade</strong><p style="margin:8px 0">Usamos cookies opcionais do Google Analytics para entender visitas e cliques. Você pode aceitar ou recusar sem afetar o atendimento. <a style="color:#6427a8" href="/privacidade.html">Política de privacidade</a>.</p><div style="display:flex;flex-wrap:wrap;gap:8px"></div>';const row=banner.lastElementChild;for(const [label,v] of [["Recusar","no"],["Aceitar","yes"]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.style.cssText="cursor:pointer;padding:10px 18px;border-radius:6px;border:1px solid #6427a8;font:inherit;background:"+(v==="yes"?"#6427a8;color:white":"white;color:#6427a8");b.onclick=()=>choose(v);row.appendChild(b)}document.body.appendChild(banner)}
+function init(){const footer=document.querySelector("footer")||document.body;const b=document.createElement("button");b.type="button";b.textContent="Preferências de cookies";b.style.cssText="display:block;margin:10px auto;padding:5px 10px;cursor:pointer;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:5px";b.onclick=show;footer.appendChild(b);if(read()==="yes")start();else if(read()!=="no")show();
+document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(!a||!active||window["ga-disable-"+id])return;try{const u=new URL(a.href);if(["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(u.hostname))gtag("event","whatsapp_click",{page_path:location.pathname})}catch(e){}},true)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
