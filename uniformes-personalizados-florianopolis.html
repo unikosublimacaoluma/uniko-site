@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -20,7 +19,7 @@
 <meta property="og:title" content="Uniformes Personalizados em Florianópolis | UNIKO">
 <meta property="og:description" content="Sua equipe. Sua marca. Sua identidade. Uniformes personalizados sob encomenda para empresas e eventos.">
 <meta property="og:url" content="https://unikopersonalizadosfloripa.com.br/uniformes-personalizados-florianopolis.html">
-<meta property="og:image" content="https://unikopersonalizadosfloripa.com.br/uniforme-camiseta.png">
+<meta property="og:image" content="https://unikopersonalizadosfloripa.com.br/uniforme-camiseta.webp">
 <meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">
@@ -115,7 +114,7 @@ nav a:hover,footer a:hover{text-decoration:underline}
 }
 .hero .wrap{
   display:grid;
-  grid-template-columns:1.15fr .85fr;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
   gap:40px;
   align-items:center;
 }
@@ -145,6 +144,7 @@ h1{
 }
 .hero .photo img{
   width:100%;
+  height:auto;
   aspect-ratio:1/1;
   object-fit:contain;
 }
@@ -174,7 +174,7 @@ h2{
 }
 .cards{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:24px;
   margin-top:32px;
 }
@@ -191,6 +191,7 @@ h2{
 }
 .product-photo img{
   width:100%;
+  height:auto;
   aspect-ratio:1/1;
   object-fit:contain;
 }
@@ -206,7 +207,7 @@ h2{
 .muted{background:var(--claro)}
 .steps{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:22px;
   margin-top:27px;
 }
@@ -249,13 +250,16 @@ footer .wrap{
 @media(max-width:760px){
   header .wrap{flex-direction:column;gap:10px}
   nav{gap:15px;flex-wrap:wrap;justify-content:center}
-  .hero .wrap{grid-template-columns:1fr}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .hero{padding:42px 0}
   .hero .photo{max-width:430px;margin:0 auto}
-  .cards,.steps{grid-template-columns:1fr}
+  .cards,.steps{grid-template-columns:minmax(0,1fr)}
   .benefits .wrap{flex-direction:column;text-align:center}
   section.content{padding:42px 0}
 }
+.hero .wrap > *, .cards > *, .steps > *{min-width:0}
+.hero .photo{width:100%;min-width:0}
+.btn{max-width:100%;overflow-wrap:anywhere}
 </style>
 </head>
 
@@ -296,7 +300,7 @@ UNIFORMES PERSONALIZADOS EM FLORIANÓPOLIS • SOB ENCOMENDA
     </a>
   </div>
   <div class="photo">
-    <img src="/uniforme-camiseta.png" alt="Simulação de camiseta de uniforme personalizada de frente e costas" width="1254" height="1254" fetchpriority="high">
+    <img src="/uniforme-camiseta.webp" alt="Simulação de camiseta de uniforme personalizada de frente e costas" width="1000" height="1000" fetchpriority="high">
   </div>
 </div>
 </section>
@@ -325,7 +329,7 @@ UNIFORMES PERSONALIZADOS EM FLORIANÓPOLIS • SOB ENCOMENDA
 
 <article class="card">
   <div class="product-photo">
-    <img src="/uniforme-camiseta.png" alt="Modelo ilustrativo de camiseta personalizada para empresas" width="1254" height="1254" loading="lazy">
+    <img src="/uniforme-camiseta.webp" alt="Modelo ilustrativo de camiseta personalizada para empresas" width="1000" height="1000" loading="lazy">
   </div>
   <div class="card-body">
     <h3>Camisetas personalizadas</h3>
@@ -342,7 +346,7 @@ UNIFORMES PERSONALIZADOS EM FLORIANÓPOLIS • SOB ENCOMENDA
 
 <article class="card">
   <div class="product-photo">
-    <img src="/uniforme-polo.png" alt="Modelo ilustrativo de camisa polo corporativa personalizada" width="1254" height="1254" loading="lazy">
+    <img src="/uniforme-polo.webp" alt="Modelo ilustrativo de camisa polo corporativa personalizada" width="1000" height="1000" loading="lazy">
   </div>
   <div class="card-body">
     <h3>Camisas polo personalizadas</h3>
@@ -359,7 +363,7 @@ UNIFORMES PERSONALIZADOS EM FLORIANÓPOLIS • SOB ENCOMENDA
 
 <article class="card">
   <div class="product-photo">
-    <img src="/uniforme-moletom.png" alt="Modelo ilustrativo de moletom personalizado com marca empresarial" width="1254" height="1254" loading="lazy">
+    <img src="/uniforme-moletom.webp" alt="Modelo ilustrativo de moletom personalizado com marca empresarial" width="1000" height="1000" loading="lazy">
   </div>
   <div class="card-body">
     <h3>Moletons personalizados</h3>
@@ -376,7 +380,7 @@ UNIFORMES PERSONALIZADOS EM FLORIANÓPOLIS • SOB ENCOMENDA
 
 <article class="card">
   <div class="product-photo">
-    <img src="/uniforme-bone.png" alt="Modelo ilustrativo de boné vermelho personalizado para empresas" width="1254" height="1254" loading="lazy">
+    <img src="/uniforme-bone.webp" alt="Modelo ilustrativo de boné vermelho personalizado para empresas" width="1000" height="1000" loading="lazy">
   </div>
   <div class="card-body">
     <h3>Bonés personalizados</h3>
